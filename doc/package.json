@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "0.17.2"
+  },
+  "scripts": {
+    "build": "npx markdownlint-cli"
+  }
+}

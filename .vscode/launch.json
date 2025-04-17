@@ -1,0 +1,70 @@
+{
+  "version": "0.2.0",
+  "inputs": [
+    {
+      "id": "pickSample",
+      "description": "Select the sample to launch",
+      "type": "pickString",
+      "options": [
+        "attach",
+        "fdd",
+        "hooking",
+        "suspesion",
+        "trace"
+      ]
+    }
+  ],
+  "configurations": [
+    {
+      "name": ".NET: Launch (External)",
+      "presentation": {
+        "group": "ruptura"
+      },
+      "type": "coreclr",
+      "request": "launch",
+      "stopAtEntry": true,
+      "suppressJITOptimizations": true,
+      "justMyCode": false,
+      "symbolOptions": {
+        "searchMicrosoftSymbolServer": true,
+        "searchNuGetOrgSymbolServer": true
+      },
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/src/samples/${input:pickSample}",
+      "program": "${workspaceFolder}/out/bin/src/samples/${input:pickSample}/debug/${input:pickSample}.dll"
+    },
+    {
+      "name": ".NET: Launch (Integrated)",
+      "presentation": {
+        "group": "ruptura"
+      },
+      "type": "coreclr",
+      "request": "launch",
+      "stopAtEntry": true,
+      "suppressJITOptimizations": true,
+      "justMyCode": false,
+      "symbolOptions": {
+        "searchMicrosoftSymbolServer": true,
+        "searchNuGetOrgSymbolServer": true
+      },
+      "console": "externalTerminal",
+      "cwd": "${workspaceFolder}/src/samples/${input:pickSample}",
+      "program": "${workspaceFolder}/out/bin/src/samples/${input:pickSample}/debug/${input:pickSample}.dll"
+    },
+    {
+      "name": ".NET: Attach",
+      "presentation": {
+        "group": "ruptura"
+      },
+      "type": "coreclr",
+      "request": "attach",
+      "suppressJITOptimizations": true,
+      "justMyCode": false,
+      "symbolOptions": {
+        "searchMicrosoftSymbolServer": true,
+        "searchNuGetOrgSymbolServer": true
+      },
+      "processId": "${command:pickProcess}"
+    }
+  ]
+}

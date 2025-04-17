@@ -1,0 +1,60 @@
+[file "doc/.markdownlint-cli2.jsonc"]
+	url = https://github.com/vezel-dev/.github/blob/master/syn/doc/.markdownlint-cli2.jsonc
+	sha = 79a34107efedda78605993004caf9c116f4d0205
+	etag = 8580c99a1177ec3fac0ad7d6f1036783746f26946c9e1d8a70b7c6aef965aa98
+	weak
+[file "doc/.markdownlint.json"]
+	url = https://github.com/vezel-dev/.github/blob/master/syn/doc/.markdownlint.json
+	sha = 7d581ae5eedad5892855cebc673edafad664856b
+	etag = d763492a10cc6e14ba8f8ffe3279eda7964580ed9e18bcd6c7875fe2f53f226b
+	weak
+[file ".editorconfig"]
+	url = https://github.com/vezel-dev/.github/blob/master/syn/.editorconfig
+	sha = 25cfbb6a508a9fcf8444ef283ddfe7b2e5121bca
+	etag = df90691e6bc4d301e82e508fca55eed234028a335c3615cf916db00cb4a053f1
+	weak
+[file ".gitattributes"]
+	url = https://github.com/vezel-dev/.github/blob/master/syn/.gitattributes
+	sha = 428d38cccf66c6af406248aabc81d870c6fbd5d3
+	etag = f2a79dbd60628d2022614ccd48cb1d437fc6be1140215719fc52788df76d5d39
+	weak
+[file ".gitbook.yaml"]
+	url = https://github.com/vezel-dev/.github/blob/master/syn/.gitbook.yaml
+	sha = 25cfbb6a508a9fcf8444ef283ddfe7b2e5121bca
+	etag = 2c61aa3283d489333ffbd76b9d6653482e6fcb8f9b22eed965f569f4bed2cbb0
+	weak
+[file ".globalconfig"]
+	url = https://github.com/vezel-dev/.github/blob/master/syn/.globalconfig
+	sha = d3ad9230a232b45b08e0766a77cccec3fc8b801b
+	etag = 64b3ff5ea6db6b079a0c7484154f1ed33018a9e35d307e3d6d0ed1c79e0b72c3
+	weak
+[file ".markdownlint.json"]
+	url = https://github.com/vezel-dev/.github/blob/master/syn/.markdownlint.json
+	sha = 72ec690564533b1ad756f452be9b3ea5075ad124
+	etag = 6d74ad50782defb281b210a627cae9d255cbb419cdc705b0571f1653dbe02300
+	weak
+[file ".stylecop.json"]
+	url = https://github.com/vezel-dev/.github/blob/master/syn/.stylecop.json
+	sha = 1d33365aede3d3f3f449ad6d3943ea216db25659
+	etag = 95937069a9ce08abdbeb2ba63b68ca29a66ac81a62962eb72b2098e3a67131c2
+	weak
+[file "LICENSE-0BSD"]
+	url = https://github.com/vezel-dev/.github/blob/master/syn/LICENSE-0BSD
+	sha = 7d581ae5eedad5892855cebc673edafad664856b
+	etag = 4fe195e9c11a20688615d92035ac752eeac4ab3f3d82b20df798ea6dc1b49aab
+	weak
+[file "cake"]
+	url = https://github.com/vezel-dev/.github/blob/master/syn/cake
+	sha = a562349156aa1bdc7aae6d27d97ec3b65ed1f46e
+	etag = 489a346ad3142e1a33252e5f1c32bb9d450abaa6c5393449748f70122414cbf0
+	weak
+[file "cake.config"]
+	url = https://github.com/vezel-dev/.github/blob/master/syn/cake.config
+	sha = 7d581ae5eedad5892855cebc673edafad664856b
+	etag = 71fbce2c699768f363332125e11b7e6335672c19932a369f7e146faf579371e9
+	weak
+[file "tasks.vs.json"]
+	url = https://github.com/vezel-dev/.github/blob/master/syn/tasks.vs.json
+	sha = d3266cef4044ccbe6e51133fcac3a77a5b42dde1
+	etag = e37280c2dccfe881742b68239db201d39758cff1f1c7472f358b7a1164a5771d
+	weak

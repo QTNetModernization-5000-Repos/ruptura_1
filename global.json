@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/global.json",
+  "sdk": {
+    "version": "9.0.203",
+    "rollForward": "disable",
+    "allowPrelease": false
+  },
+  "msbuild-sdks": {
+    "Microsoft.Build.Traversal": "4.1.82",
+    "Vezel.Zig.Sdk": "6.0.93"
+  }
+}

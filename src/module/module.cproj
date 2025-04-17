@@ -1,0 +1,73 @@
+<Project Sdk="Vezel.Zig.Sdk">
+    <PropertyGroup>
+        <AssemblyName>ruptura</AssemblyName>
+        <AssemblyName Condition="'$(RuntimeIdentifier)' != ''">ruptura-$(RuntimeIdentifier.Split('-')[1])</AssemblyName>
+        <DefineConstants>
+            $(DefineConstants);
+            NETHOST_USE_AS_STATIC;
+            WIN32_LEAN_AND_MEAN
+        </DefineConstants>
+        <DisableWarnings>
+            $(DisableWarnings);
+            cast-function-type-mismatch;
+            cast-qual
+        </DisableWarnings>
+        <RuntimeIdentifiers>
+            win-x64
+        </RuntimeIdentifiers>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PreludeHeader Include="ruptura.h" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <LinkerReference Include="advapi32" />
+    </ItemGroup>
+
+    <PropertyGroup>
+        <_AppHostPackage Condition="'$(RuntimeIdentifier)' == 'win-x86'">$(Pkgruntime_win-x86_Microsoft_NETCore_DotNetAppHost)/</_AppHostPackage>
+        <_AppHostPackage Condition="'$(RuntimeIdentifier)' == 'win-x64'">$(Pkgruntime_win-x64_Microsoft_NETCore_DotNetAppHost)/</_AppHostPackage>
+        <_AppHostPackageNative>$(_AppHostPackage)runtimes/$(RuntimeIdentifier)/native/</_AppHostPackageNative>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <LibraryIncludeDirectory Include="$(_AppHostPackageNative)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <LibraryReference Include="$(_AppHostPackageNative)libnethost.lib" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="runtime.win-x64.Microsoft.NETCore.DotNetAppHost"
+                          GeneratePathProperty="true" />
+        <PackageReference Include="runtime.win-x86.Microsoft.NETCore.DotNetAppHost"
+                          GeneratePathProperty="true" />
+    </ItemGroup>
+
+    <Target Name="_GetNativeLibrary"
+            Returns="@(_NativeLibrary)">
+        <ItemGroup>
+            <_NativeLibrary Include="$(TargetPath)"
+                            Symbols="@(_DebugSymbolsOutputPath)"
+                            RuntimeIdentifier="$(RuntimeIdentifier)" />
+        </ItemGroup>
+    </Target>
+
+    <Target Name="_GetNativeLibraries"
+            Returns="@(_NativeLibrary)">
+        <ItemGroup>
+            <_RuntimeIdentifiers Include="$(RuntimeIdentifiers)" />
+            <_Projects Include="$(MSBuildProjectFullPath)"
+                       Properties="RuntimeIdentifier=%(_RuntimeIdentifiers.Identity)" />
+        </ItemGroup>
+
+        <MSBuild Projects="@(_Projects)"
+                 Targets="_GetNativeLibrary"
+                 BuildInParallel="$(BuildInParallel)">
+            <Output TaskParameter="TargetOutputs"
+                    ItemName="_NativeLibrary" />
+        </MSBuild>
+    </Target>
+</Project>
